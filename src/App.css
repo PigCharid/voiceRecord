@@ -1,0 +1,347 @@
+.voice-recorder-container {
+  font-family: "Microsoft YaHei", sans-serif;
+  background-color: #f5f7fb;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.container {
+  background: #fff;
+  width: 90%;
+  max-width: 400px;
+  padding: 20px;
+  border-radius: 16px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+  text-align: center;
+}
+
+.container h2 {
+  margin-bottom: 16px;
+  font-size: 20px;
+  color: #333;
+}
+
+.text-box {
+  background: #f9fafc;
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #444;
+  border: 1px solid #e0e6f0;
+}
+
+.buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.container button {
+  padding: 10px 18px;
+  font-size: 15px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+  color: #fff;
+}
+
+.container button:hover:not(:disabled) {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+.container button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-start {
+  background: #007bff;
+}
+
+.btn-stop {
+  background: #6c757d;
+}
+
+.btn-play {
+  background: #28a745;
+}
+
+.btn-reset {
+  background: #dc3545;
+}
+
+.btn-submit {
+  background: #0069d9;
+  width: 100%;
+  margin-top: 12px;
+}
+
+.btn-submit:disabled {
+  background: #6c757d;
+  cursor: not-allowed;
+}
+
+.submitting {
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.success-message {
+  background: #d4edda;
+  color: #155724;
+  padding: 10px;
+  border-radius: 8px;
+  margin: 12px 0;
+  border: 1px solid #c3e6cb;
+}
+
+.error-message {
+  background: #f8d7da;
+  color: #721c24;
+  padding: 10px;
+  border-radius: 8px;
+  margin: 12px 0;
+  border: 1px solid #f5c6cb;
+}
+
+.audio-info {
+  font-size: 14px;
+  color: #555;
+  margin: 8px 0;
+}
+
+.container input {
+  width: 100%;
+  padding: 10px;
+  font-size: 15px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  margin: 12px 0;
+  box-sizing: border-box;
+}
+
+.recording {
+  color: #e74c3c;
+  font-weight: bold;
+  margin-bottom: 12px;
+}
+
+.recording-time {
+  font-size: 14px;
+  color: #e74c3c;
+  margin-bottom: 12px;
+}
+
+/* 自定义音频播放器 */
+.audio-player {
+  display: grid;
+  grid-template-columns: auto 60px 1fr 60px;
+  grid-template-areas: "btn time seek dur";
+  align-items: center;
+  gap: 12px;
+  margin-top: 18px;
+  padding: 16px;
+  border: 1px solid #eef1f5;
+  border-radius: 12px;
+  background: #fafbfc;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.audio-player .ap-btn {
+  grid-area: btn;
+  min-width: 80px;
+  background: #1677ff;
+  font-size: 13px;
+  padding: 8px 12px;
+}
+
+.audio-player .ap-time {
+  grid-area: time;
+  font-variant-numeric: tabular-nums;
+  color: #333;
+  text-align: right;
+  min-width: 50px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.audio-player .ap-seek {
+  grid-area: seek;
+  width: 100%;
+  accent-color: #1677ff;
+}
+
+.audio-player .ap-duration {
+  grid-area: dur;
+  font-variant-numeric: tabular-nums;
+  color: #666;
+  min-width: 50px;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* 响应式微调 */
+@media (max-width: 420px) {
+  .audio-player {
+    grid-template-columns: auto auto 1fr;
+    grid-template-areas:
+      "btn time dur"
+      "seek seek seek";
+    row-gap: 8px;
+  }
+}
+
+/* 导航样式 */
+.navigation {
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.nav-container {
+  max-width: 400px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: center;
+  padding: 0 20px;
+}
+
+.admin-only {
+  display: none !important;
+}
+
+.nav-link {
+  padding: 16px 24px;
+  text-decoration: none;
+  color: #666;
+  font-weight: 500;
+  border-bottom: 3px solid transparent;
+  transition: all 0.2s;
+}
+
+.nav-link:hover {
+  color: #007bff;
+}
+
+.nav-link.active {
+  color: #007bff;
+  border-bottom-color: #007bff;
+}
+
+/* 记录页面样式 */
+.recordings-list {
+  margin-top: 20px;
+}
+
+.recording-item {
+  background: #f8f9fa;
+  border: 1px solid #e9ecef;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 16px;
+  transition: all 0.2s;
+}
+
+.recording-item:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transform: translateY(-2px);
+}
+
+.recording-info h3 {
+  margin: 0 0 8px 0;
+  color: #333;
+  font-size: 18px;
+}
+
+.recording-info p {
+  margin: 4px 0;
+  color: #666;
+  font-size: 14px;
+}
+
+.recording-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+
+.recording-actions button {
+  padding: 8px 16px;
+  font-size: 14px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+  color: #fff;
+}
+
+.btn-play {
+  background: #28a745;
+}
+
+.btn-play:hover {
+  background: #218838;
+}
+
+.btn-download {
+  background: #17a2b8;
+}
+
+.btn-download:hover {
+  background: #138496;
+}
+
+.btn-delete {
+  background: #dc3545;
+}
+
+.btn-delete:hover {
+  background: #c82333;
+}
+
+.audio-player-container {
+  margin-top: 16px;
+  padding: 12px;
+  background: #fff;
+  border-radius: 8px;
+  border: 1px solid #dee2e6;
+}
+
+.loading {
+  text-align: center;
+  padding: 40px;
+  color: #666;
+  font-size: 16px;
+}
+
+.no-recordings {
+  text-align: center;
+  padding: 40px;
+  color: #666;
+}
+
+.no-recordings p {
+  font-size: 16px;
+  margin: 0;
+}
+
+/* 应用容器 */
+.app {
+  min-height: 100vh;
+  background-color: #f5f7fb;
+}
